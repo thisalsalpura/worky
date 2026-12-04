@@ -8,7 +8,15 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-@Table(name = "users")
+@Table(
+        name = "users",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_user_mobile",
+                        columnNames = {"mobile_country_code_id", "mobile_num"}
+                )
+        }
+)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -36,7 +44,7 @@ public class User {
     @JoinColumn(name = "mobile_country_code_id", nullable = false)
     private Country mobileCountryCode;
 
-    @Column(unique = true, nullable = false, length = 14)
+    @Column(name = "mobile_num", nullable = false, length = 14)
     private String mobileNum;
 
     private LocalDate dob;
@@ -47,18 +55,21 @@ public class User {
     private LocalDateTime updatedAt;
 
     @Column(nullable = false)
-    private boolean isEmailVerified;
+    private boolean emailVerified;
 
-    @Column(nullable = false, length = 10)
+    @Column(nullable = false, length = 20)
     private String status;
 
     @Embedded
     private Address address;
 
+    @Column(length = 512)
     private String profileURL;
 
+    @Column(length = 512)
     private String linkedInURL;
 
+    @Column(length = 512)
     private String gitHubURL;
 
     @Column(nullable = false, length = 20)

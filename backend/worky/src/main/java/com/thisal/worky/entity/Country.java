@@ -18,16 +18,16 @@ public class Country {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false, length = 2)
+    @Column(unique = true, nullable = false, length = 2)
     private String code;
 
-    @Column(nullable = false, length = 20)
+    @Column(unique = true, nullable = false, length = 100)
     private String name;
 
-    @Column(nullable = false, length = 4)
+    @Column(unique = true, nullable = false, length = 10)
     private String dial;
 
-    @Column(nullable = false, length = 2)
+    @Column(unique = true, nullable = false, length = 2)
     private String flagCode;
 
 }
