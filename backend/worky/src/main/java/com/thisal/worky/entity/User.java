@@ -1,5 +1,8 @@
 package com.thisal.worky.entity;
 
+import com.thisal.worky.enums.UserPronoun;
+import com.thisal.worky.enums.UserRole;
+import com.thisal.worky.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -34,8 +37,9 @@ public class User {
     @Column(nullable = false, length = 50)
     private String lname;
 
+    @Enumerated(EnumType.STRING)
     @Column(length = 20)
-    private String pronoun;
+    private UserPronoun pronoun;
 
     @Column(unique = true, nullable = false, updatable = false, length = 150)
     private String email;
@@ -57,8 +61,9 @@ public class User {
     @Column(nullable = false)
     private boolean emailVerified;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private String status;
+    private UserStatus status;
 
     @Embedded
     private Address address;
@@ -72,8 +77,9 @@ public class User {
     @Column(length = 512)
     private String gitHubURL;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private String role;
+    private UserRole role;
 
     @PrePersist
     void onCreate() {
