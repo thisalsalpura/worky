@@ -24,7 +24,7 @@ public class Country {
     @Column(unique = true, nullable = false, length = 100)
     private String name;
 
-    @Column(unique = true, nullable = false, length = 10)
+    @Column(nullable = false, length = 10)
     private String dial;
 
     @Column(unique = true, nullable = false, length = 2)

@@ -6,8 +6,8 @@ import com.thisal.worky.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
@@ -54,9 +54,9 @@ public class User {
     private LocalDate dob;
 
     @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
 
     @Column(nullable = false)
     private boolean emailVerified;
@@ -72,10 +72,10 @@ public class User {
     private String profileURL;
 
     @Column(length = 512)
-    private String linkedInURL;
+    private String linkedinURL;
 
     @Column(length = 512)
-    private String gitHubURL;
+    private String githubURL;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
@@ -83,12 +83,12 @@ public class User {
 
     @PrePersist
     void onCreate() {
-        createdAt = LocalDateTime.now();
+        createdAt = Instant.now();
     }
 
     @PreUpdate
     void onUpdate() {
-        updatedAt = LocalDateTime.now();
+        updatedAt = Instant.now();
     }
 
 }
