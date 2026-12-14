@@ -68,13 +68,13 @@ public class User {
     @Embedded
     private Address address;
 
-    @Column(length = 512)
+    @Column(name = "profile_url", length = 512)
     private String profileURL;
 
-    @Column(length = 512)
+    @Column(name = "linkedin_url", length = 512)
     private String linkedinURL;
 
-    @Column(length = 512)
+    @Column(name = "github_url", length = 512)
     private String githubURL;
 
     @Enumerated(EnumType.STRING)
