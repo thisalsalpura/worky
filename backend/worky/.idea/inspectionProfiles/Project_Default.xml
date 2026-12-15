@@ -27,6 +27,9 @@
           <option value="worky" />
           <option value="worky" />
           <option value="worky" />
+          <option value="worky" />
+          <option value="worky" />
+          <option value="worky" />
         </list>
       </option>
       <option name="ignoredPackages">
@@ -53,10 +56,16 @@
           <option value="org.springframework:spring-expression:7.0.2" />
           <option value="org.ow2.asm:asm:9.7.1" />
           <option value="com.vaadin.external.google:android-json:0.0.20131108.vaadin1" />
+          <option value="org.objenesis:objenesis:3.3" />
+          <option value="org.hibernate.orm:hibernate-core:7.2.0.Final" />
+          <option value="org.hibernate.validator:hibernate-validator:9.0.1.Final" />
         </list>
       </option>
       <option name="ignoredReasons">
         <list>
+          <option value="Not exploitable" />
+          <option value="Not exploitable" />
+          <option value="Not exploitable" />
           <option value="Not exploitable" />
           <option value="Not exploitable" />
           <option value="Not exploitable" />
