@@ -5,7 +5,7 @@ import com.thisal.worky.entity.Address;
 import org.mapstruct.Mapper;
 
 @Mapper(
-        componentModel = "spring",
+        config = CentralMapperConfig.class,
         uses = CountryMapper.class
 )
 public interface AddressMapper {
