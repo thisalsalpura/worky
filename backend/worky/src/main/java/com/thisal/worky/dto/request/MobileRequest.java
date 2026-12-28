@@ -5,12 +5,12 @@ import jakarta.validation.constraints.Size;
 
 public record MobileRequest(
 
-        @NotBlank
-        @Size(max = 10)
+        @NotBlank(message = "Mobile Country Code is Required!")
+        @Size(max = 10, message = "Mobile Country Code must be less than or equal to 10 Characters!")
         String mobileCountryCode,
 
-        @NotBlank
-        @Size(max = 14)
+        @NotBlank(message = "Mobile Num is Required!")
+        @Size(max = 14, message = "Mobile Num must be less than or equal to 14 Characters!")
         String mobileNum
 
 ) {
