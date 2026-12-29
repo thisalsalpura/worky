@@ -10,6 +10,6 @@ import java.util.UUID;
 @Repository
 public interface CountryRepo extends JpaRepository<Country, UUID> {
 
-    Optional<Country> findByDial(String dial);
+    Optional<Country> findByCodeAndDial(String code, String dial);
 
 }
